@@ -49,26 +49,125 @@ body{background:linear-gradient(180deg,#d6e8ec 0,#eaf2f3 28rem,#e8f0f2 100%) fix
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-<link rel="stylesheet" href="dock.css"><script src="/app.js"></script>
+<link rel="stylesheet" href="/dock.css"><script src="/app.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
 
 </head>
 <body class="text-slate-800 font-sans antialiased" x-data="app()" x-init="init()" x-cloak>
-<div class="bg-red-600 text-white text-xs sm:text-sm font-semibold py-1.5 px-3 text-center"><span>জরুরি অবস্থায় WhatsApp- এর অপেক্ষা নয় — সরাসরি কল করুন <a href="tel:999" class="underline underline-offset-2">৯৯৯</a> বা নিকটস্থ হাসপাতালে যান</span></div>
+<div x-show="showBar" x-transition.opacity.duration.300ms class="relative bg-red-600 text-white text-xs sm:text-sm font-semibold">
+  <p class="py-1.5 pl-3 pr-11 text-center sm:pr-12">জরুরি অবস্থায় WhatsApp- এর অপেক্ষা নয় — সরাসরি কল করুন <a href="tel:999" class="underline underline-offset-2">৯৯৯</a> বা নিকটস্থ হাসপাতালে যান</p>
+  <button type="button" @click="dismissBar()" aria-label="জরুরি বার বন্ধ করুন" class="absolute right-1.5 top-1/2 grid h-6 w-6 -translate-y-1/2 place-items-center rounded-full bg-white/15 text-white transition hover:bg-white/25 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"><i data-lucide="x" class="h-3.5 w-3.5"></i></button>
+</div>
 <header class="sticky top-0 z-30 backdrop-blur-md bg-[#d6e8ec]/70" style="padding-top:env(safe-area-inset-top)"><div class="max-w-6xl mx-auto px-3 md:px-4 py-2"><div class="flex items-center gap-2 rounded-[var(--radius-lg)] bg-white/95 shadow-sm p-1.5 pr-2">
   <a href="/index.html" class="flex items-center gap-2 min-w-0"><span class="grid place-items-center h-10 w-10 rounded-full bg-teal-600 text-white shrink-0"><i data-lucide="stethoscope" class="h-5 w-5"></i></span><span class="min-w-0 leading-tight"><span class="block text-sm font-bold text-navy truncate">ডা. মেহেদি হাসান সজল</span><span class="block text-[11px] text-slate-500">ধুনট, বগুড়া</span></span></a>
   <nav class="hidden lg:flex mx-auto items-center gap-1"><a href="/index.html" class="px-4 py-2 rounded-[var(--radius-sm)] text-sm font-semibold transition text-slate-600 hover:bg-slate-100">হোম</a><a href="/chamber.html" class="px-4 py-2 rounded-[var(--radius-sm)] text-sm font-semibold transition text-slate-600 hover:bg-slate-100">চেম্বার</a><a href="/health.html" class="px-4 py-2 rounded-[var(--radius-sm)] text-sm font-semibold transition text-slate-600 hover:bg-slate-100">স্বাস্থ্য টিপস</a><a href="/calculators.html" class="px-4 py-2 rounded-[var(--radius-sm)] text-sm font-semibold transition text-slate-600 hover:bg-slate-100">ক্যালকুলেটর</a><a href="/diary.html" class="px-4 py-2 rounded-[var(--radius-sm)] text-sm font-semibold transition text-slate-600 hover:bg-slate-100">ডায়েরি</a><a href="/contact.html" class="px-4 py-2 rounded-[var(--radius-sm)] text-sm font-semibold transition text-slate-600 hover:bg-slate-100">যোগাযোগ</a></nav>
-  <div class="ml-auto flex items-center gap-0.5">
+  <div class="ml-auto flex shrink-0 items-center gap-1.5">
+    <a href="/book.html" class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-teal-50 px-3 py-1.5 text-xs font-bold text-teal-700 ring-1 ring-teal-600/15 transition hover:bg-teal-100 active:scale-95 lg:hidden"><i data-lucide="calendar-check" class="h-3.5 w-3.5 shrink-0"></i>সিরিয়াল</a>
     <a href="/book.html" class="hidden lg:inline-flex bp !py-2 !pr-2 ml-1">সিরিয়াল নিন<span class="ar"><i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></span></a></div></div></div></header>
 <div class="max-w-6xl mx-auto px-4 mt-3 space-y-2 empty:hidden">
   <div x-show="D.closed" class="rounded-[var(--radius-card)] bg-red-50 border border-red-200 text-red-800 text-sm font-semibold px-4 py-3" x-text="D.closed"></div>
   <div x-show="!online" class="rounded-[var(--radius-card)] bg-amber-50 border border-amber-200 text-amber-800 text-sm px-4 py-3">আপনি অফলাইনে আছেন। ক্যালকুলেটর, ডায়েরি ও সংরক্ষিত পেজ চলবে; সিরিয়াল পাঠাতে ইন্টারনেট লাগবে।</div>
-  <div x-show="showInstall" class="rounded-[var(--radius-card)] bg-white shadow-sm px-4 py-3 flex items-center gap-3"><i data-lucide="smartphone" class="h-5 w-5 text-teal-700 shrink-0"></i>
-    <p class="text-sm text-slate-700 flex-1">অ্যাপের মতো ব্যবহার করুন। <span x-show="!dp" class="text-slate-500">Share → “Add to Home Screen”।</span></p>
-    <button x-show="dp" @click="install()" class="bp !py-2 !px-4">ইনস্টল</button><button @click="dismissInstall()" class="text-slate-400 text-xl leading-none px-1" aria-label="বন্ধ করুন">×</button></div></div>
-<main class="max-w-6xl mx-auto px-4 py-4 pb-8">
-<section class="max-w-md mx-auto text-center py-16"><p class="text-7xl font-bold text-teal-600">৪০৪</p><h1 class="text-2xl font-bold text-navy mt-3">পেজটি পাওয়া যায়নি</h1><p class="sub mt-2">লিংকটি ভুল বা সরানো হয়েছে।</p><a href="/index.html" class="bp">হোমে ফিরুন</a></section>
+</div>
+<main class="max-w-6xl mx-auto px-4 py-6 pb-8">
+<section class="relative overflow-hidden rounded-[var(--radius-lg)] bg-gradient-to-br from-white via-teal-50/70 to-white px-5 py-10 text-center shadow-[0_18px_44px_-32px_rgba(13,43,56,.45)] ring-1 ring-slate-100 sm:px-8 sm:py-14">
+  <div aria-hidden="true" class="pointer-events-none absolute -right-16 -top-20 h-52 w-52 rounded-full bg-teal-300/25 blur-3xl"></div>
+  <div aria-hidden="true" class="pointer-events-none absolute -bottom-24 -left-16 h-52 w-52 rounded-full bg-sky-200/30 blur-3xl"></div>
+  <div class="relative mx-auto max-w-xl">
+    <span class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-teal-600 text-white shadow-lg shadow-teal-900/25"><i data-lucide="file-question" class="h-7 w-7"></i></span>
+    <p class="mt-4 text-5xl font-extrabold leading-none tracking-tight text-teal-600 sm:text-6xl">৪০৪</p>
+    <h1 class="mt-3 text-2xl font-bold tracking-tight text-navy md:text-3xl">পেজটি পাওয়া যায়নি</h1>
+    <p class="body mx-auto mt-2 max-w-md text-slate-600">লিংকটি ভুল, পুরোনো বা সরিয়ে ফেলা হয়েছে। নিচের যেকোনো একটি বেছে আবার শুরু করুন।</p>
+
+    <p id="nfPath" style="display:none" class="mx-auto mt-4 max-w-full items-center justify-center gap-1.5 rounded-full bg-slate-100 px-3 py-1.5 text-xs text-slate-500">
+      <span class="shrink-0 font-semibold text-slate-400">অনুরোধ করা লিংক:</span>
+      <code id="nfPathCode" class="min-w-0 truncate font-mono text-[11px] text-slate-700"></code>
+    </p>
+
+    <div class="mt-6 flex flex-col justify-center gap-2.5 sm:flex-row sm:items-center">
+      <a href="/index.html" class="bp w-full !pr-2.5 sm:w-auto">হোমে ফিরুন<span class="ar"><i data-lucide="house" class="h-3.5 w-3.5"></i></span></a>
+      <a href="/book.html" class="bo w-full sm:w-auto"><i data-lucide="calendar-check" class="h-4 w-4"></i>সিরিয়াল নিন</a>
+      <button type="button" onclick="history.length>1?history.back():location.assign('/index.html')" class="btn w-full bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50 sm:w-auto"><i data-lucide="arrow-left" class="h-4 w-4"></i>ফিরে যান</button>
+    </div>
+
+    <form action="/health.html" method="get" class="mx-auto mt-6 flex max-w-md flex-col gap-2 sm:flex-row">
+      <label for="nfQ" class="sr-only">স্বাস্থ্য বিষয় খুঁজুন</label>
+      <input id="nfQ" name="q" type="search" autocomplete="off" class="inp flex-1" placeholder="বিষয় খুঁজুন — যেমন: ডায়াবেটিস, রক্তচাপ">
+      <button type="submit" class="bp shrink-0"><i data-lucide="search" class="h-4 w-4"></i>খুঁজুন</button>
+    </form>
+  </div>
+</section>
+
+<section class="mt-6">
+  <div class="shead qa-head"><h2 class="sec">জনপ্রিয় পেজ</h2><p class="sub">সাইটের যে অংশগুলো সবচেয়ে বেশি দরকার হয়।</p></div>
+  <div class="qa-grid">
+    <a href="/index.html" class="qa group"><span class="qa-ico bg-teal-50 text-teal-700"><i data-lucide="house" class="h-[1.15rem] w-[1.15rem]"></i></span><span class="qa-label">হোম</span></a>
+    <a href="/chamber.html" class="qa group"><span class="qa-ico bg-teal-50 text-teal-700"><i data-lucide="clock" class="h-[1.15rem] w-[1.15rem]"></i></span><span class="qa-label">চেম্বার</span></a>
+    <a href="/book.html" class="qa group"><span class="qa-ico bg-teal-600 text-white shadow-sm shadow-teal-900/20"><i data-lucide="calendar-plus" class="h-[1.15rem] w-[1.15rem]"></i></span><span class="qa-label">সিরিয়াল</span></a>
+    <a href="/health.html" class="qa group"><span class="qa-ico bg-sky-50 text-sky-700"><i data-lucide="book-open" class="h-[1.15rem] w-[1.15rem]"></i></span><span class="qa-label">স্বাস্থ্য টিপস</span></a>
+    <a href="/calculators.html" class="qa group"><span class="qa-ico bg-indigo-50 text-indigo-700"><i data-lucide="calculator" class="h-[1.15rem] w-[1.15rem]"></i></span><span class="qa-label">ক্যালকুলেটর</span></a>
+    <a href="/diary.html" class="qa group"><span class="qa-ico bg-rose-50 text-rose-600"><i data-lucide="activity" class="h-[1.15rem] w-[1.15rem]"></i></span><span class="qa-label">ডায়েরি</span></a>
+    <a href="/videos.html" class="qa group"><span class="qa-ico bg-rose-50 text-rose-600"><i data-lucide="video" class="h-[1.15rem] w-[1.15rem]"></i></span><span class="qa-label">ভিডিও</span></a>
+    <a href="/contact.html" class="qa group"><span class="qa-ico bg-teal-50 text-teal-700"><i data-lucide="phone" class="h-[1.15rem] w-[1.15rem]"></i></span><span class="qa-label">যোগাযোগ</span></a>
+    <a href="/emergency.html" class="qa group"><span class="qa-ico bg-red-50 text-red-600"><i data-lucide="siren" class="h-[1.15rem] w-[1.15rem]"></i></span><span class="qa-label">জরুরি লক্ষণ</span></a>
+  </div>
+</section>
+
+<div id="nfSuggest" style="display:none" class="mt-6 items-start gap-3 rounded-[var(--radius-card)] border border-sky-600/15 bg-sky-50 px-4 py-3.5 text-sky-900">
+  <i data-lucide="lightbulb" class="mt-0.5 h-5 w-5 shrink-0"></i>
+  <div class="min-w-0">
+    <p class="small leading-relaxed">সম্ভবত আপনি <span id="nfSuggestLabel" class="font-bold"></span> পেজটি খুঁজছিলেন?</p>
+    <a id="nfSuggestLink" href="/index.html" class="small mt-1.5 inline-flex items-center gap-1 font-semibold text-teal-700 underline underline-offset-2">সেখানে যান<i data-lucide="arrow-right" class="h-3.5 w-3.5"></i></a>
+  </div>
+</div>
+
+<div id="nfArticle" style="display:none" class="mt-6 items-start gap-3 rounded-[var(--radius-card)] border border-teal-600/15 bg-teal-50 px-4 py-3.5 text-teal-900">
+  <i data-lucide="book-open" class="mt-0.5 h-5 w-5 shrink-0"></i>
+  <div class="min-w-0">
+    <p class="text-sm font-bold leading-snug">এই লেখাটি এখনো প্রকাশ করা হয়নি</p>
+    <p class="small mt-1">স্বাস্থ্য টিপস বিভাগে বর্তমানে প্রকাশিত সব লেখা একসাথে দেখতে পারেন।</p>
+    <a href="/health.html" class="small mt-2 inline-flex items-center gap-1 font-semibold text-teal-700 underline underline-offset-2">স্বাস্থ্য টিপস দেখুন<i data-lucide="arrow-right" class="h-3.5 w-3.5"></i></a>
+  </div>
+</div>
+
+<div class="mt-6 flex flex-col items-start gap-4 rounded-[var(--radius-card)] border border-slate-100 bg-white p-5 shadow-[0_1px_2px_rgba(13,43,56,.06)] sm:flex-row sm:items-center sm:justify-between">
+  <div class="flex items-start gap-3">
+    <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-teal-50 text-teal-700"><i data-lucide="message-circle-question" class="h-5 w-5"></i></span>
+    <div class="min-w-0">
+      <p class="font-bold leading-snug text-navy">সাহায্য দরকার?</p>
+      <p class="small mt-1 text-slate-500">চেম্বারের সময়ে সরাসরি ফোনে বা WhatsApp-এ যোগাযোগ করুন।</p>
+    </div>
+  </div>
+  <div class="flex w-full shrink-0 gap-2 sm:w-auto">
+    <a href="/contact.html" class="bo flex-1 sm:flex-none">যোগাযোগ</a>
+    <a href="/index.html#faq" class="bp flex-1 !pr-2.5 sm:flex-none">প্রশ্নোত্তর<span class="ar"><i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></span></a>
+  </div>
+</div>
 </main>
+<script>
+(function(){
+  var path=location.pathname||'';
+  var is404Direct=/\/(404\.html)?$/i.test(path);
+  if(!is404Direct){
+    var wrap=document.getElementById('nfPath'),code=document.getElementById('nfPathCode');
+    if(wrap&&code){code.textContent=decodeURIComponent(path)+(location.search||'');wrap.style.display='flex'}
+  }
+  if(/\/articles?\//i.test(path)){
+    var hint=document.getElementById('nfArticle');
+    if(hint){hint.style.display='flex'}
+  }
+  var pages={index:'হোম',chamber:'চেম্বার',book:'সিরিয়াল',health:'স্বাস্থ্য টিপস',videos:'ডাক্তারের ভিডিও',calculators:'ক্যালকুলেটর',diary:'সুগার ও BP ডায়েরি',contact:'যোগাযোগ',emergency:'জরুরি লক্ষণ',privacy:'গোপনীয়তা'};
+  var slug=(path.split('/').pop()||'').toLowerCase().replace(/\.html?$/,'');
+  var hit=pages[slug];
+  if(hit){
+    var box=document.getElementById('nfSuggest');
+    if(box){
+      document.getElementById('nfSuggestLabel').textContent=hit;
+      document.getElementById('nfSuggestLink').href='/'+(slug==='index'?'index':slug)+'.html';
+      box.style.display='flex';
+    }
+  }
+})();
+</script>
 <footer class="max-w-6xl mx-auto px-4 pb-40 lg:pb-12">
   <div class="overflow-hidden rounded-[var(--radius-card)] bg-white shadow-[0_18px_40px_-28px_rgba(13,43,56,.35)] ring-1 ring-slate-100">
     <div class="grid gap-8 p-6 md:grid-cols-[1.05fr_1.7fr] md:gap-10 md:p-8 lg:p-10">
@@ -87,28 +186,28 @@ body{background:linear-gradient(180deg,#d6e8ec 0,#eaf2f3 28rem,#e8f0f2 100%) fix
         <div>
           <p class="text-[11px] font-semibold text-slate-400">চেম্বার</p>
           <ul class="mt-2.5 space-y-1.5 text-[13px] text-slate-600">
-            <li><a href="chamber.html" class="transition hover:text-teal-700">চেম্বার ও সময়সূচি</a></li>
-            <li><a href="book.html" class="transition hover:text-teal-700">সিরিয়াল অনুরোধ</a></li>
-            <li><a href="contact.html" class="transition hover:text-teal-700">যোগাযোগ ও অবস্থান</a></li>
-            <li><a href="emergency.html" class="transition hover:text-teal-700">জরুরি লক্ষণ</a></li>
+            <li><a href="/chamber.html" class="transition hover:text-teal-700">চেম্বার ও সময়সূচি</a></li>
+            <li><a href="/book.html" class="transition hover:text-teal-700">সিরিয়াল অনুরোধ</a></li>
+            <li><a href="/contact.html" class="transition hover:text-teal-700">যোগাযোগ ও অবস্থান</a></li>
+            <li><a href="/emergency.html" class="transition hover:text-teal-700">জরুরি লক্ষণ</a></li>
           </ul>
         </div>
         <div>
           <p class="text-[11px] font-semibold text-slate-400">স্বাস্থ্যসেবা</p>
           <ul class="mt-2.5 space-y-1.5 text-[13px] text-slate-600">
-            <li><a href="health.html" class="transition hover:text-teal-700">স্বাস্থ্য টিপস</a></li>
-            <li><a href="videos.html" class="transition hover:text-teal-700">ডাক্তারের ভিডিও</a></li>
-            <li><a href="calculators.html" class="transition hover:text-teal-700">ক্যালকুলেটর</a></li>
-            <li><a href="diary.html" class="transition hover:text-teal-700">সুগার ও BP ডায়েরি</a></li>
+            <li><a href="/health.html" class="transition hover:text-teal-700">স্বাস্থ্য টিপস</a></li>
+            <li><a href="/videos.html" class="transition hover:text-teal-700">ডাক্তারের ভিডিও</a></li>
+            <li><a href="/calculators.html" class="transition hover:text-teal-700">ক্যালকুলেটর</a></li>
+            <li><a href="/diary.html" class="transition hover:text-teal-700">সুগার ও BP ডায়েরি</a></li>
           </ul>
         </div>
         <div>
           <p class="text-[11px] font-semibold text-slate-400">তথ্য</p>
           <ul class="mt-2.5 space-y-1.5 text-[13px] text-slate-600">
-            <li><a href="index.html" class="transition hover:text-teal-700">হোম</a></li>
-            <li><a href="index.html#faq" class="transition hover:text-teal-700">সাধারণ প্রশ্ন</a></li>
-            <li><a href="privacy.html" class="transition hover:text-teal-700">গোপনীয়তা ও শর্তাবলি</a></li>
-            <li><a href="sitemap.xml" class="transition hover:text-teal-700">সাইটম্যাপ</a></li>
+            <li><a href="/index.html" class="transition hover:text-teal-700">হোম</a></li>
+            <li><a href="/index.html#faq" class="transition hover:text-teal-700">সাধারণ প্রশ্ন</a></li>
+            <li><a href="/privacy.html" class="transition hover:text-teal-700">গোপনীয়তা ও শর্তাবলি</a></li>
+            <li><a href="/sitemap.xml" class="transition hover:text-teal-700">সাইটম্যাপ</a></li>
           </ul>
         </div>
       </div>
@@ -120,9 +219,9 @@ body{background:linear-gradient(180deg,#d6e8ec 0,#eaf2f3 28rem,#e8f0f2 100%) fix
       <div class="flex flex-col items-center gap-2.5 text-center text-xs text-slate-500 md:flex-row md:justify-between md:text-left">
         <p>© ডা. মো. মেহেদি হাসান সজল</p>
         <nav class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
-          <a href="privacy.html" class="transition hover:text-teal-700">গোপনীয়তা</a>
-          <a href="privacy.html#terms" class="transition hover:text-teal-700">শর্তাবলি</a>
-          <a href="contact.html" class="transition hover:text-teal-700">যোগাযোগ</a>
+          <a href="/privacy.html" class="transition hover:text-teal-700">গোপনীয়তা</a>
+          <a href="/privacy.html#terms" class="transition hover:text-teal-700">শর্তাবলি</a>
+          <a href="/contact.html" class="transition hover:text-teal-700">যোগাযোগ</a>
         </nav>
         <p class="text-slate-400">Developed by <a href="https://www.facebook.com/sejan.kp/" target="_blank" rel="noopener" class="font-semibold text-teal-700 transition hover:text-teal-800">Sejan</a></p>
       </div>
@@ -142,22 +241,22 @@ body{background:linear-gradient(180deg,#d6e8ec 0,#eaf2f3 28rem,#e8f0f2 100%) fix
         <button type="button" @click="menuOpen=false" class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-slate-100 text-slate-500 transition hover:bg-slate-200" aria-label="মেনু বন্ধ করুন"><i data-lucide="x" class="h-4 w-4"></i></button>
       </div>
       <div class="grid grid-cols-3 gap-1 px-2.5 pb-1 pt-1.5">
-        <a href="index.html" @click="menuOpen=false" class="dock-tile"><span class="dock-tile-ico"><i data-lucide="house" class="h-[1.15rem] w-[1.15rem]"></i></span><span>হোম</span></a>
-        <a href="chamber.html" @click="menuOpen=false" class="dock-tile"><span class="dock-tile-ico"><i data-lucide="calendar-clock" class="h-[1.15rem] w-[1.15rem]"></i></span><span>চেম্বার</span></a>
-        <a href="health.html" @click="menuOpen=false" class="dock-tile"><span class="dock-tile-ico"><i data-lucide="heart-pulse" class="h-[1.15rem] w-[1.15rem]"></i></span><span>স্বাস্থ্য টিপস</span></a>
-        <a href="videos.html" @click="menuOpen=false" class="dock-tile"><span class="dock-tile-ico"><i data-lucide="video" class="h-[1.15rem] w-[1.15rem]"></i></span><span>ডাক্তারের ভিডিও</span></a>
-        <a href="calculators.html" @click="menuOpen=false" class="dock-tile"><span class="dock-tile-ico"><i data-lucide="calculator" class="h-[1.15rem] w-[1.15rem]"></i></span><span>ক্যালকুলেটর</span></a>
-        <a href="diary.html" @click="menuOpen=false" class="dock-tile"><span class="dock-tile-ico"><i data-lucide="activity" class="h-[1.15rem] w-[1.15rem]"></i></span><span>সুগার ও BP ডায়েরি</span></a>
-        <a href="contact.html" @click="menuOpen=false" class="dock-tile"><span class="dock-tile-ico"><i data-lucide="phone" class="h-[1.15rem] w-[1.15rem]"></i></span><span>যোগাযোগ</span></a>
+        <a href="/index.html" @click="menuOpen=false" class="dock-tile"><span class="dock-tile-ico"><i data-lucide="house" class="h-[1.15rem] w-[1.15rem]"></i></span><span>হোম</span></a>
+        <a href="/chamber.html" @click="menuOpen=false" class="dock-tile"><span class="dock-tile-ico"><i data-lucide="calendar-clock" class="h-[1.15rem] w-[1.15rem]"></i></span><span>চেম্বার</span></a>
+        <a href="/health.html" @click="menuOpen=false" class="dock-tile"><span class="dock-tile-ico"><i data-lucide="heart-pulse" class="h-[1.15rem] w-[1.15rem]"></i></span><span>স্বাস্থ্য টিপস</span></a>
+        <a href="/videos.html" @click="menuOpen=false" class="dock-tile"><span class="dock-tile-ico"><i data-lucide="video" class="h-[1.15rem] w-[1.15rem]"></i></span><span>ডাক্তারের ভিডিও</span></a>
+        <a href="/calculators.html" @click="menuOpen=false" class="dock-tile"><span class="dock-tile-ico"><i data-lucide="calculator" class="h-[1.15rem] w-[1.15rem]"></i></span><span>ক্যালকুলেটর</span></a>
+        <a href="/diary.html" @click="menuOpen=false" class="dock-tile"><span class="dock-tile-ico"><i data-lucide="activity" class="h-[1.15rem] w-[1.15rem]"></i></span><span>সুগার ও BP ডায়েরি</span></a>
+        <a href="/contact.html" @click="menuOpen=false" class="dock-tile"><span class="dock-tile-ico"><i data-lucide="phone" class="h-[1.15rem] w-[1.15rem]"></i></span><span>যোগাযোগ</span></a>
       </div>
       <div class="px-3 pb-3 pt-1.5">
-        <a href="book.html" @click="menuOpen=false" class="btn w-full bg-[#0f766e] text-white shadow-[0_10px_22px_-12px_rgba(15,118,110,.8)] hover:bg-[#0d6b61]"><i data-lucide="calendar-check" class="h-4 w-4"></i>সিরিয়াল নিন</a>
+        <a href="/book.html" @click="menuOpen=false" class="btn w-full bg-[#0f766e] text-white shadow-[0_10px_22px_-12px_rgba(15,118,110,.8)] hover:bg-[#0d6b61]"><i data-lucide="calendar-check" class="h-4 w-4"></i>সিরিয়াল নিন</a>
       </div>
     </div>
     <div class="flex items-center justify-between gap-1 rounded-full border border-white/80 bg-white/85 p-1.5 shadow-[0_18px_40px_-18px_rgba(8,47,51,.45)] backdrop-blur-xl">
-      <a href="index.html" class="dock-link" :data-active="page==='index.html'" aria-label="হোম"><span class="dock-ico"><i data-lucide="house" class="h-[1.15rem] w-[1.15rem]"></i></span><span class="dock-label">হোম</span></a>
-      <a href="chamber.html" class="dock-link" :data-active="page==='chamber.html'" aria-label="চেম্বার"><span class="dock-ico"><i data-lucide="stethoscope" class="h-[1.15rem] w-[1.15rem]"></i></span><span class="dock-label">চেম্বার</span></a>
-      <a href="health.html" class="dock-link" :data-active="page==='health.html'" aria-label="স্বাস্থ্য টিপস"><span class="dock-ico"><i data-lucide="heart-pulse" class="h-[1.15rem] w-[1.15rem]"></i></span><span class="dock-label">স্বাস্থ্য</span></a>
+      <a href="/index.html" class="dock-link" :data-active="page==='index.html'" aria-label="হোম"><span class="dock-ico"><i data-lucide="house" class="h-[1.15rem] w-[1.15rem]"></i></span><span class="dock-label">হোম</span></a>
+      <a href="/chamber.html" class="dock-link" :data-active="page==='chamber.html'" aria-label="চেম্বার"><span class="dock-ico"><i data-lucide="stethoscope" class="h-[1.15rem] w-[1.15rem]"></i></span><span class="dock-label">চেম্বার</span></a>
+      <a href="/health.html" class="dock-link" :data-active="page==='health.html'" aria-label="স্বাস্থ্য টিপস"><span class="dock-ico"><i data-lucide="heart-pulse" class="h-[1.15rem] w-[1.15rem]"></i></span><span class="dock-label">স্বাস্থ্য</span></a>
       <button type="button" class="dock-link dock-more" :class="{'is-open':menuOpen}" :data-active="!['index.html','chamber.html','health.html'].includes(page)" @click="menuOpen=!menuOpen" :aria-expanded="menuOpen" aria-label="আরও মেনু"><span class="dock-ico"><i data-lucide="layout-grid" class="h-[1.15rem] w-[1.15rem]"></i></span><span class="dock-label">মেনু</span></button>
     </div>
   </div>

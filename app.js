@@ -1,6 +1,6 @@
 
 function app(){return{
-  base:document.documentElement.dataset.base||'',standalone:(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||/[?&]app=1/.test(location.search)),online:navigator.onLine,visits:0,dismissed:true,sent:false,utm:'',tab:'home',ht:'all',q:'',copied:false,err:'',dp:null,today:[4,5].includes(new Date().getDay()),
+  base:document.documentElement.dataset.base||'',standalone:(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||/[?&]app=1/.test(location.search)),online:navigator.onLine,showBar:true,sent:false,utm:'',tab:'home',ht:'all',q:'',copied:false,err:'',today:[4,5].includes(new Date().getDay()),
   todayStr:new Date().toISOString().slice(0,10),
   hq:'',days:[],pastHero:false,menuOpen:false,page:(location.pathname.split('/').pop()||'index.html').toLowerCase(),
   // Videos: id = real YouTube video ID; add/remove entries here
@@ -48,8 +48,7 @@ function app(){return{
     addEventListener('online',()=>this.online=true);addEventListener('offline',()=>this.online=false);
     const u=new URLSearchParams(location.search);this.q=u.get('q')||'';
     try{this.utm=u.get('utm_source')||u.get('src')||sessionStorage.getItem('sajol_src')||'';if(this.utm)sessionStorage.setItem('sajol_src',this.utm);
-      this.visits=(+localStorage.getItem('sajol_v')||0)+1;localStorage.setItem('sajol_v',this.visits);this.dismissed=!!localStorage.getItem('sajol_noinst')}catch(e){}
-    addEventListener('beforeinstallprompt',e=>{e.preventDefault();this.dp=e});
+      this.showBar=!localStorage.getItem('sajol_nobar')}catch(e){}
     this.$nextTick(()=>lucide.createIcons());
     if('serviceWorker' in navigator)navigator.serviceWorker.register(this.base+'sw.js').catch(()=>{});
   },
@@ -59,8 +58,7 @@ function app(){return{
     const kick=()=>requestAnimationFrame(()=>requestAnimationFrame(chk));
     addEventListener('scroll',chk,{passive:true});addEventListener('resize',chk,{passive:true});
     addEventListener('load',kick);kick()},
-  get showInstall(){return !this.standalone&&!this.dismissed&&this.visits>=2},
-  dismissInstall(){this.dismissed=true;try{localStorage.setItem('sajol_noinst','1')}catch(e){}},
+  dismissBar(){this.showBar=false;try{localStorage.setItem('sajol_nobar','1')}catch(e){}},
   ics(){const d=this.f.date;if(!d)return;const e=new Date(d+'T00:00:00');e.setDate(e.getDate()+1);const p=x=>String(x).padStart(2,'0'),g=x=>x.getFullYear()+p(x.getMonth()+1)+p(x.getDate());
     const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Dr Sajol//BN','BEGIN:VEVENT','UID:'+Date.now()+'@drmehidisajol','DTSTAMP:'+g(new Date())+'T000000Z','DTSTART;VALUE=DATE:'+d.replace(/-/g,''),'DTEND;VALUE=DATE:'+g(e),'SUMMARY:ডা. সজলের চেম্বার (সিরিয়াল অনুরোধ, নিশ্চিত নয়)','LOCATION:Sheba Diagnostic Centre\\, Gosainbari\\, Dhunat\\, Bogura','DESCRIPTION:সময়: '+(this.f.slot||'')+'. অফিসের নিশ্চিতকরণ নেওয়ার পর যাবেন।','END:VEVENT','END:VCALENDAR'].join('\r\n');
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));a.download='serial.ics';a.click()},
@@ -105,6 +103,5 @@ function app(){return{
     this.log.unshift({id:Date.now(),at:new Date().toLocaleString('bn-BD'),w:d.w,s,sy,di});
     this.d.s=this.d.sy=this.d.di='';this.persist()},
   clearLog(){if(confirm('সব রিডিং মুছে ফেলবেন?')){this.log=[];this.persist()}},
-  persist(){try{localStorage.setItem('sajol_log',JSON.stringify(this.log))}catch(e){}},
-  async install(){if(!this.dp)return;this.dp.prompt();await this.dp.userChoice;this.dp=null}
+  persist(){try{localStorage.setItem('sajol_log',JSON.stringify(this.log))}catch(e){}}
 }}
