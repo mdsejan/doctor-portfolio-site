@@ -1,4 +1,4 @@
-const V='sajol-v11',SHELL=["./","index.html","chamber.html","book.html","health.html","videos.html","calculators.html","diary.html","contact.html","emergency.html","privacy.html","404.html","app.js","dock.css","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/qr.png","doctor.webp"];
+const V='sajol-v12',SHELL=["./","index.html","chamber.html","book.html","health.html","videos.html","calculators.html","diary.html","contact.html","emergency.html","privacy.html","404.html","app.js","dock.css","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/qr.png","doctor.webp"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>clients.claim()))});
 self.addEventListener('fetch',e=>{

@@ -13,7 +13,7 @@ function app(){return{
     {id:'sFeuqkCGdEs',c:'সাধারণ পরামর্শ',t:'ডাক্তার দেখাতে যাওয়ার আগে ৪টি জিনিস',s:'সঙ্গে কী রাখবেন—ছোট প্রস্তুতি।',ch:'Chikitsa Sahayak'}],
   vcat:'all',
   slotMap:{th:['বিকাল ৩টা–৬টা','সন্ধ্যা ৬টা–রাত ৯টা'],fr:['সকাল','দুপুর','বিকাল/সন্ধ্যা']},
-  D:{closed:'',review:'',fb:'https://www.facebook.com/Dr-Mehidi-Hasan-Sajol',url:'https://drmehidisajol-93.github.io/',call:'+8801868613036',wa:'8801576527050',sms:'+8801576527050',bkash:'01737-204512',
+  D:{closed:'',review:'',fb:'https://www.facebook.com/Dr-Mehidi-Hasan-Sajol',url:'https://drmehidisajol-93.github.io/',call:'+8801868613036',wa:'8801576527050',bkash:'01737-204512',
      map:'https://maps.app.goo.gl/PPe1LTz6c6Qincx69',
      dir:'https://www.google.com/maps/dir/?api=1&destination=24.739559,89.6017691'},
   tabs:[{id:'home',l:'হোম',i:'house'},{id:'chamber',l:'চেম্বার',i:'map-pin'},{id:'book',l:'সিরিয়াল',i:'calendar-check'},{id:'health',l:'স্বাস্থ্য',i:'heart-pulse'},{id:'contact',l:'যোগাযোগ',i:'phone'}],
@@ -71,10 +71,10 @@ function app(){return{
   ytThumb(id){return 'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'},
   ytEmbed(id){return 'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0'},
   msg(){const f=this.f;return 'আসসালামু আলাইকুম। সিরিয়াল অনুরোধ:\nনাম: '+f.name+'\nবয়স: '+f.age+'\nফোন: '+f.phone+'\nচেম্বার: Sheba Diagnostic Centre, গোসাইবাড়ী\nতারিখ: '+this.fmtDate(f.date)+'\nসময়: '+f.slot+(f.note?'\nসমস্যা: '+f.note:'')+(f.src||this.utm?'\nউৎস: '+(f.src||this.utm):'')},
-  send(how){const f=this.f;
+  send(){const f=this.f;
     if(!f.name||!f.age||!f.phone||!f.date||!f.slot){this.err='নাম, বয়স, ফোন, তারিখ ও সময় পূরণ করুন।';return}
     this.err='';this.sent=true;navigator.vibrate&&navigator.vibrate(12);
-    if(how==='wa')window.open(this.wa(this.msg()),'_blank');else location.href='sms:'+this.D.sms+'?body='+encodeURIComponent(this.msg());},
+    window.open(this.wa(this.msg()),'_blank');},
   nx(){const now=new Date(),w=now.getDay(),open=w===4||w===5,cur=new Date(now);
     if(!open)cur.setDate(cur.getDate()+((4-w+7)%7));
     const cw=cur.getDay(),nxt=new Date(cur);nxt.setDate(nxt.getDate()+(cw===5?6:1));

@@ -2,9 +2,9 @@
 <html lang="bn" data-base="">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>সিরিয়াল অনুরোধ | ডা. মেহেদি হাসান সজল</title><meta name="description" content="পছন্দের তারিখ ও সময় বেছে WhatsApp বা SMS-এ সিরিয়ালের অনুরোধ পাঠান। অফিসের নিশ্চিতকরণ প্রয়োজন।"><meta name="theme-color" content="#0d2b38">
+<title>সিরিয়াল অনুরোধ | ডা. মেহেদি হাসান সজল</title><meta name="description" content="পছন্দের তারিখ ও সময় বেছে WhatsApp-এ সিরিয়ালের অনুরোধ পাঠান। অফিসের নিশ্চিতকরণ প্রয়োজন।"><meta name="theme-color" content="#0d2b38">
 <link rel="canonical" href="https://drmehidisajol-93.github.io/book.html">
-<meta property="og:type" content="website"><meta property="og:locale" content="bn_BD"><meta property="og:site_name" content="ডা. মেহেদি হাসান সজল"><meta property="og:title" content="সিরিয়াল অনুরোধ | ডা. মেহেদি হাসান সজল"><meta property="og:description" content="পছন্দের তারিখ ও সময় বেছে WhatsApp বা SMS-এ সিরিয়ালের অনুরোধ পাঠান। অফিসের নিশ্চিতকরণ প্রয়োজন।"><meta property="og:url" content="https://drmehidisajol-93.github.io/book.html"><meta property="og:image" content="https://drmehidisajol-93.github.io/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:locale" content="bn_BD"><meta property="og:site_name" content="ডা. মেহেদি হাসান সজল"><meta property="og:title" content="সিরিয়াল অনুরোধ | ডা. মেহেদি হাসান সজল"><meta property="og:description" content="পছন্দের তারিখ ও সময় বেছে WhatsApp-এ সিরিয়ালের অনুরোধ পাঠান। অফিসের নিশ্চিতকরণ প্রয়োজন।"><meta property="og:url" content="https://drmehidisajol-93.github.io/book.html"><meta property="og:image" content="https://drmehidisajol-93.github.io/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ডা. সজল"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -90,12 +90,11 @@ body{background:linear-gradient(180deg,#d6e8ec 0,#eaf2f3 28rem,#e8f0f2 100%) fix
     <div><label class="lb">সমস্যা (ঐচ্ছিক)</label><textarea class="inp" rows="3" x-model="f.note"></textarea></div>
     <p class="note">এটি স্বয়ংক্রিয় বুকিং নয়। ডাক্তারের অফিস থেকে নিশ্চিত না করা পর্যন্ত সিরিয়াল নিশ্চিত নয়। জরুরি রোগী হলে অনলাইন উত্তরের অপেক্ষা করবেন না।<br>ফর্ম পাঠালে আপনার দেওয়া তথ্য শুধু সিরিয়ালের জন্য ব্যবহার হবে। <a href="privacy.html" class="underline">গোপনীয়তা নীতি</a></p></div>
 
-  <div x-show="sent" x-transition class="card border-l-4 border-l-teal-500"><p class="font-bold text-navy">অনুরোধ পাঠানো শুরু হয়েছে</p><p class="text-sm text-slate-600 mt-1">WhatsApp/SMS পাঠানো শেষ হলে অফিসের নিশ্চিতকরণের অপেক্ষা করুন। নিশ্চিতকরণ না পাওয়া পর্যন্ত সিরিয়াল নিশ্চিত নয়।</p><button @click="ics()" class="bo mt-3"><i data-lucide="calendar-plus" class="h-4 w-4"></i>ক্যালেন্ডারে যোগ করুন</button></div>
+  <div x-show="sent" x-transition class="card border-l-4 border-l-teal-500"><p class="font-bold text-navy">অনুরোধ পাঠানো শুরু হয়েছে</p><p class="text-sm text-slate-600 mt-1">WhatsApp বার্তা পাঠানো শেষ হলে অফিসের নিশ্চিতকরণের অপেক্ষা করুন। নিশ্চিতকরণ না পাওয়া পর্যন্ত সিরিয়াল নিশ্চিত নয়।</p><button @click="ics()" class="bo mt-3"><i data-lucide="calendar-plus" class="h-4 w-4"></i>ক্যালেন্ডারে যোগ করুন</button></div>
   <div class="sticky bottom-24 md:bottom-4 z-20">
     <p x-show="err" class="text-sm text-red-600 font-semibold text-center mb-2" x-text="err"></p>
-    <div class="rounded-[var(--radius-lg)] bg-white/90 backdrop-blur p-2 shadow-xl grid grid-cols-5 gap-2">
-      <button @click="send('wa')" class="bp col-span-3"><i data-lucide="message-circle" class="h-4 w-4"></i>WhatsApp-এ অনুরোধ</button>
-      <button @click="send('sms')" class="bo col-span-2"><i data-lucide="message-square" class="h-4 w-4"></i>SMS</button></div>
+    <div class="rounded-[var(--radius-lg)] bg-white/90 backdrop-blur p-2 shadow-xl">
+      <button @click="send()" class="bp w-full"><i data-lucide="message-circle" class="h-4 w-4"></i>WhatsApp-এ অনুরোধ পাঠান</button></div>
   </div>
 </section>
 </main>
